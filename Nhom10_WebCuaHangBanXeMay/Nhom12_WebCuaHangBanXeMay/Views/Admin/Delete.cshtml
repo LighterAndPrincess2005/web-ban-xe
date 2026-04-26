@@ -1,0 +1,29 @@
+﻿@using Nhom12_WebCuaHangBanXeMay.Models
+@model XeMay
+@{
+    Layout = "~/Views/Shared/UserLayout.cshtml";
+    ViewBag.Title = "Xóa sản phẩm";
+}
+
+<h2 class="text-danger">Xác nhận xóa sản phẩm</h2>
+
+<div class="card p-3 mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="~/Content/Images/@Model.HinhAnh" style="max-width:200px;max-height:120px;object-fit:cover;" />
+        </div>
+        <div class="col-md-9">
+            <h4>@Model.TenXe</h4>
+            <p class="text-danger fw-bold">@String.Format("{0:N0} ₫", Model.Gia)</p>
+            <p>@Model.MoTa</p>
+        </div>
+    </div>
+</div>
+
+@using (Html.BeginForm("DeleteXe", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("id", Model.MaXe)
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a class="btn btn-secondary ms-2" href="@Url.Action("AdminProducts", "Home")">Hủy</a>
+}

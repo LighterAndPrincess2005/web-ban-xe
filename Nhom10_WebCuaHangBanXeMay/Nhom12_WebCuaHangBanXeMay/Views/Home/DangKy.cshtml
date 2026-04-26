@@ -1,0 +1,55 @@
+﻿@model Nhom12_WebCuaHangBanXeMay.Models.KhachHang
+
+@{
+    Layout = "~/Views/Shared/_LogLayout.cshtml";
+    ViewBag.Title = "Đăng ký";
+}
+
+<h2 style="color: #dc3545;">Đăng Ký Tài Khoản</h2>
+<hr />
+
+@if (ViewBag.ThongBao != null)
+{
+    <div class="alert alert-danger">@ViewBag.ThongBao</div>
+}
+
+@using (Html.BeginForm("DangKy", "Home", FormMethod.Post))
+{
+    <div class="mb-3">
+        <label for="HoTen" class="form-label">Họ tên:</label>
+        <input type="text" class="form-control" id="HoTen" name="HoTen" placeholder="Nhập họ tên" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="NgaySinh" class="form-label">Ngày sinh:</label>
+        <input type="date" class="form-control" id="NgaySinh" name="NgaySinh" />
+    </div>
+
+    <div class="mb-3">
+        <label for="DienThoai" class="form-label">Điện thoại:</label>
+        <input type="text" class="form-control" id="DienThoai" name="DienThoai" placeholder="Nhập số điện thoại" />
+    </div>
+
+    <div class="mb-3">
+        <label for="Email" class="form-label">Email:</label>
+        <input type="email" class="form-control" id="Email" name="Email" placeholder="Nhập email" required />
+    </div>
+
+    <div class="mb-3">  
+        <label for="DiaChi" class="form-label">Địa chỉ:</label>
+        <input type="text" class="form-control" id="DiaChi" name="DiaChi" placeholder="Nhập địa chỉ" />
+    </div>
+
+    <div class="mb-3">
+        <label for="tenDangNhap" class="form-label">Tên đăng nhập:</label>
+        <input type="text" class="form-control" id="tenDangNhap" name="tenDangNhap" placeholder="Tên đăng nhập" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="matKhau" class="form-label">Mật khẩu:</label>
+        <input type="password" class="form-control" id="matKhau" name="matKhau" placeholder="Nhập mật khẩu" required />
+    </div>
+
+    <button type="submit" class="btn btn-danger">Đăng ký</button>
+    <a href="@Url.Action("DangNhap", "Home")" class="btn btn-secondary ms-2">Đăng nhập</a>
+}

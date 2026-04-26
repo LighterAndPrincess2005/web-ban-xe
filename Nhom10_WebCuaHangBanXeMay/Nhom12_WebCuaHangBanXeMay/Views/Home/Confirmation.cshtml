@@ -1,0 +1,51 @@
+﻿@using Nhom12_WebCuaHangBanXeMay.Models
+@model OrderConfirmationViewModel
+@{
+    Layout = "~/Views/Shared/UserLayout.cshtml";
+    ViewBag.Title = "Xác nhận đơn hàng";
+}
+
+@{
+    var db = new Nhom12_WebCuaHangBanXeMay.Models.QL_CuaHangBanXeMay();
+}
+
+<div class="main-content">
+    <h2 class="text-center text-danger mb-4">Cảm ơn bạn đã đặt hàng!</h2>
+    <p class="text-center">Mã đơn hàng: <strong>@(Model?.DonHang != null ? $"DH{Model.DonHang.MaDH:0000}" : "-")</strong></p>
+
+    <h4 class="mt-4">Sản phẩm đã đặt</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Hình</th>
+                <th>Tên sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ct in Model?.ChiTiets ?? new List<ChiTietDonHang>())
+            {
+                var prod = db.XeMay.Find(ct.MaXe);
+                <tr>
+                    <td><img src="~/Content/Images/@(prod?.HinhAnh ?? "no-image.png")" style="width:100px;height:70px;object-fit:cover;" /></td>
+                    <td>@(prod?.TenXe ?? "-")</td>
+                    <td>@String.Format("{0:N0} ₫", ct.DonGia)</td>
+                    <td>@ct.SoLuong</td>
+                    <td class="text-danger fw-bold">@String.Format("{0:N0} ₫", ct.SoLuong * ct.DonGia)</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="table-dark">
+                <td colspan="4" class="text-end fw-bold fs-5">Tổng tiền:</td>
+                <td class="text-danger fw-bold fs-5">@String.Format("{0:N0} ₫", Model?.DonHang?.TongTien ?? 0M)</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="text-center mt-4">
+        <a class="btn btn-primary" href="@Url.Action("Index", "Home")">Tiếp tục mua sắm</a>
+    </div>
+</div>

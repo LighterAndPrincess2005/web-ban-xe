@@ -1,0 +1,60 @@
+﻿@model Nhom12_WebCuaHangBanXeMay.Models.RevenueViewModel
+@{
+    Layout = "~/Views/Shared/UserLayout.cshtml";
+    ViewBag.Title = "Thống kê doanh thu";
+}
+
+<div class="main-content">
+    <h2 class="text-danger">Thống kê doanh thu</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Tổng doanh thu</h5>
+                <p class="fs-4 text-danger">@String.Format("{0:N0} ₫", Model.TotalRevenue)</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Tổng đơn hàng</h5>
+                <p class="fs-4">@Model.OrderCount</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Sản phẩm bán chạy</h5>
+                <ul class="list-unstyled">
+                    @foreach(var p in Model.TopProducts.Take(5))
+                    {
+                        <li class="d-flex align-items-center mb-2">
+                            <img src="~/Content/Images/@(p.HinhAnh ?? "no-image.png")" style="width:60px;height:40px;object-fit:cover;margin-right:10px;" />
+                            <div>
+                                <div>@p.TenXe</div>
+                                <small class="text-muted">@p.Quantity bán - @String.Format("{0:N0} ₫", p.Revenue)</small>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <h4>Doanh thu theo tháng</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Tháng</th>
+                <th>Doanh thu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var item in Model.RevenueByMonth)
+            {
+                <tr>
+                    <td>@item.MonthLabel</td>
+                    <td class="text-danger">@String.Format("{0:N0} ₫", item.Revenue)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,117 @@
+﻿@using Nhom12_WebCuaHangBanXeMay.Models
+@model XeMay
+@{
+    ViewBag.Title = Model.TenXe;
+    Layout = "~/Views/Shared/UserLayout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="@Url.Content("~/Content/Images/" + Model.HinhAnh)"
+                 class="img-fluid rounded shadow-sm"
+                 alt="@Model.TenXe" />
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="font-weight-bold">@Model.TenXe</h2>
+
+            <h3 class="text-danger my-3">
+                @Model.Gia.ToString("N0") VNĐ
+            </h3>
+
+            @if (Model.SoLuongTon > 0)
+            {
+                <p class="text-success">
+                    <strong>Tình trạng:</strong> Còn hàng (còn @Model.SoLuongTon chiếc)
+                </p>
+            }
+            else
+            {
+                <p class="text-danger">
+                    <strong>Tình trạng:</strong> Tạm hết hàng
+                </p>
+            }
+
+            <hr>
+
+            <form action="@Url.Action("ThemVaoGio", "Home")" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.MaXe" />
+                <div class="input-group w-50 mb-3">
+                    <span class="input-group-text">Số lượng</span>
+                    <input type="number" name="sl" value="1" min="1" max="@Model.SoLuongTon"
+                           class="form-control" @(Model.SoLuongTon == 0 ? "disabled" : "") />
+                </div>
+                <button type="submit" class="btn btn-danger btn-lg" @(Model.SoLuongTon == 0 ? "disabled" : "")>
+                    THÊM VÀO GIỎ HÀNG
+                </button>
+            </form>
+
+            <hr>
+
+            <p><strong>Mô tả:</strong></p>
+            <p>@Model.MoTa</p>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="text-danger border-bottom pb-2">Thông số kỹ thuật</h3>
+
+            <table class="table table-striped table-bordered" style="max-width: 600px;">
+                <tbody>
+                    <tr>
+                        <th style="width: 200px;">Hãng xe</th>
+                        <td>@Model.HangXe.TenHang</td>
+                    </tr>
+                    <tr>
+                        <th>Loại xe</th>
+                        <td>@Model.LoaiXe.TenLoaiXe</td>
+                    </tr>
+                    <tr>
+                        <th>Dung tích</th>
+                        <td>@Model.DungTich cc</td>
+                    </tr>
+                    <tr>
+                        <th>Màu sắc</th>
+                        <td>@Model.MauSac</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if ((Session["VaiTro"] as string) == "KhachHang")
+    {
+        var related = ViewBag.Related as List<XeMay>;
+        if (related != null && related.Any())
+        {
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h3 class="text-danger border-bottom pb-2">Sản phẩm liên quan</h3>
+                </div>
+
+                @foreach (var r in related)
+                {
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <img src="@Url.Content("~/Content/Images/" + r.HinhAnh)" class="card-img-top" style="height:140px;object-fit:cover;" />
+                            <div class="card-body text-center">
+                                <h6 class="card-title">@r.TenXe</h6>
+                                <p class="text-danger fw-bold">@r.Gia.ToString("N0") VNĐ</p>
+                                <a href="@Url.Action("XemChiTietXe","Home", new { id = r.MaXe })" class="btn btn-outline-danger btn-sm">Xem</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+
+    <div class="row mt-4">
+        <div class="col-12">
+            @Html.ActionLink("<< Quay lại trang chủ", "Index", "Home", null, new { @class = "btn btn-outline-secondary" })
+        </div>
+    </div>
+</div>

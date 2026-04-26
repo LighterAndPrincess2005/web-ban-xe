@@ -1,0 +1,10 @@
+﻿@using Nhom12_WebCuaHangBanXeMay.Models
+@model List<HangXe>
+<ul class="nav flex-column">
+    @foreach (HangXe hx in Model)
+    {
+        <li class="nav-item">
+            <a class="nav-link" style="border-left: 3px solid #dc3545; margin-bottom:10px; margin-left:10px;" href="@Url.Action("HTSP_TheoHang", "Home", new { id = hx.MaHang })">@hx.TenHang</a>
+        </li>
+    }
+</ul>

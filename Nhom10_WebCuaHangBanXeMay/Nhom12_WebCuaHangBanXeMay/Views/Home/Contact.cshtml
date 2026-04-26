@@ -1,0 +1,66 @@
+﻿@model Nhom12_WebCuaHangBanXeMay.Models.ContactFormViewModel
+@{
+    Layout = "~/Views/Shared/UserLayout.cshtml";
+    ViewBag.Title = "Liên hệ";
+}
+
+<div class="main-content">
+    <h2 class="text-danger">Liên hệ</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Thông tin liên hệ</h4>
+            <p><strong>Địa chỉ:</strong> 123 Đường ABC, Quận 1, TP.HCM</p>
+            <p><strong>Hotline:</strong> <a href="tel:0123456789">0123 456 789</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@motowolf.vn">info@motowolf.vn</a></p>
+            <p><strong>Giờ làm việc:</strong> Thứ 2 - Thứ 7: 8:00 - 18:00</p>
+
+            <hr />
+            <h5>Follow us</h5>
+            <p>
+                <a href="#" class="me-2">Facebook</a>
+                <a href="#" class="me-2">Instagram</a>
+                <a href="#">YouTube</a>
+            </p>
+        </div>
+
+        <div class="col-md-6">
+            <h4>Gửi tin nhắn cho chúng tôi</h4>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            @using (Html.BeginForm("Contact", "Home", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Name)
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Email)
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Subject)
+                    @Html.TextBoxFor(m => m.Subject, new { @class = "form-control" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Message)
+                    @Html.TextAreaFor(m => m.Message, 6, 60, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Message, "", new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="btn btn-danger">Gửi</button>
+            }
+        </div>
+    </div>
+</div>

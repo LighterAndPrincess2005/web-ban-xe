@@ -1,0 +1,28 @@
+﻿@{
+    Layout = "~/Views/Shared/_LogLayout.cshtml";
+    ViewBag.Title = "Đăng nhập";
+}
+
+<h2 style="color: #dc3545;">Đăng Nhập</h2>
+<hr />
+
+@if (ViewBag.ThongBao != null)
+{
+    <div class="alert alert-danger">@ViewBag.ThongBao</div>
+}
+
+@using (Html.BeginForm("DangNhap", "Home", FormMethod.Post))
+{
+    <div class="mb-3">
+        <label for="tenDangNhap" class="form-label">Tên đăng nhập:</label>
+        <input type="text" class="form-control" id="tenDangNhap" name="tenDangNhap" placeholder="Nhập tên đăng nhập" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="matKhau" class="form-label">Mật khẩu:</label>
+        <input type="password" class="form-control" id="matKhau" name="matKhau" placeholder="Nhập mật khẩu" required />
+    </div>
+
+    <button type="submit" class="btn btn-danger">Đăng nhập</button>
+    <a href="@Url.Action("DangKy", "Home")" class="btn btn-secondary ms-2">Đăng ký</a>
+}

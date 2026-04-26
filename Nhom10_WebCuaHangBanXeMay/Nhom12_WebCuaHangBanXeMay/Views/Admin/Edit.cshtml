@@ -1,0 +1,74 @@
+﻿@using Nhom12_WebCuaHangBanXeMay.Models
+@model XeMay
+@{
+    Layout = "~/Views/Shared/UserLayout.cshtml";
+    ViewBag.Title = "Chỉnh sửa sản phẩm";
+}
+
+<h2 class="text-danger">Chỉnh sửa sản phẩm</h2>
+
+@using (Html.BeginForm("EditXe", "Home", FormMethod.Post, new { enctype = "multipart/form-data", accept_charset = "utf-8" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.MaXe)
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.TenXe, "Tên xe", new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.TenXe, new { @class = "form-control", placeholder = "Nhập tên xe" })
+        @Html.ValidationMessageFor(m => m.TenXe, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            @Html.LabelFor(m => m.Gia, "Giá (VNĐ)", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Gia, new { @class = "form-control", type = "number", step = "1", placeholder = "0" })
+            @Html.ValidationMessageFor(m => m.Gia, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            @Html.LabelFor(m => m.SoLuongTon, "Số lượng tồn", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.SoLuongTon, new { @class = "form-control", type = "number", placeholder = "0" })
+            @Html.ValidationMessageFor(m => m.SoLuongTon, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            @Html.LabelFor(m => m.DungTich, "Dung tích (cc)", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.DungTich, new { @class = "form-control", type = "number", placeholder = "e.g. 150" })
+            @Html.ValidationMessageFor(m => m.DungTich, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.MauSac, "Màu sắc", new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.MauSac, new { @class = "form-control", placeholder = "Ví dụ: Đỏ, Đen" })
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            @Html.Label("Hãng xe", new { @class = "form-label" })
+            @Html.DropDownList("MaHang", (SelectList)ViewBag.HangXe, "Chọn hãng", new { @class = "form-select" })
+        </div>
+        <div class="col-md-6">
+            @Html.Label("Loại xe", new { @class = "form-label" })
+            @Html.DropDownList("MaLoaiXe", (SelectList)ViewBag.LoaiXe, "Chọn loại", new { @class = "form-select" })
+        </div>
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.MoTa, "Mô tả", new { @class = "form-label" })
+        @Html.TextAreaFor(m => m.MoTa, 5, 60, new { @class = "form-control", placeholder = "Mô tả sản phẩm" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Hình ảnh hiện tại</label>
+        <div>
+            <img src="~/Content/Images/@Model.HinhAnh" style="max-width:200px;max-height:120px;object-fit:cover;" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Thay ảnh</label>
+        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+    </div>
+
+    <button type="submit" class="btn btn-danger">Lưu</button>
+    <a class="btn btn-secondary ms-2" href="@Url.Action("AdminProducts", "Home")">Hủy</a>
+}
